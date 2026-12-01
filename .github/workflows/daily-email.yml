@@ -1,0 +1,27 @@
+name: Daily Drive Email
+
+on:
+  schedule:
+    # GitHub Actions uses UTC. 12:00 UTC is approximately 7:00 AM Eastern
+    # during standard time and 8:00 AM Eastern during daylight time.
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+jobs:
+  send-daily-quote:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send daily quote
+        run: python daily_drive.py
+        env:
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

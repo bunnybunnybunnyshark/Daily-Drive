@@ -1,5 +1,6 @@
 # DAILY DRIVE
 
+
 A lightweight motivational email bot. It sends one rotating motivational quote and a short daily thought to your inbox every morning using GitHub Actions and Gmail SMTP.
 
 ## Features
@@ -12,11 +13,7 @@ A lightweight motivational email bot. It sends one rotating motivational quote a
 
 ## Setup
 
-### 1. Create a GitHub repository
-
-Create a new repository named `daily-drive` and upload these project files.
-
-### 2. Prepare Gmail
+### 1. Prepare Gmail
 
 This project uses Gmail SMTP. For the sending Gmail account:
 
@@ -26,23 +23,16 @@ This project uses Gmail SMTP. For the sending Gmail account:
 
 Google may restrict App Password availability for some account types or security configurations.
 
-### 3. Add GitHub Actions secrets
-
-In your repository, open **Settings → Secrets and variables → Actions → New repository secret**.
 
 Add these three secrets:
 
-| Secret name | Value |
-|---|---|
-| `EMAIL_SENDER` | Gmail address that sends the email |
-| `EMAIL_RECIPIENT` | Address that receives the email |
+| Secret name          | Value                                                      |
+| -------------------- | ---------------------------------------------------------- |
+| `EMAIL_SENDER`       | Gmail address that sends the email                         |
+| `EMAIL_RECIPIENT`    | Address that receives the email                            |
 | `GMAIL_APP_PASSWORD` | Google App Password (16 characters; spaces may be omitted) |
 
 Never put passwords or app passwords directly in code or commit them to GitHub.
-
-### 4. Enable GitHub Actions
-
-Open the repository's **Actions** tab and enable workflows if GitHub asks.
 
 The workflow is scheduled for 12:00 UTC every day. That is approximately 7:00 AM Eastern during standard time and 8:00 AM Eastern during daylight time. GitHub scheduled runs can be delayed, so delivery is not guaranteed to the exact minute.
 
@@ -80,3 +70,9 @@ python daily_drive.py
 - Never commit credentials, `.env` files, or private account information.
 - Consider using a dedicated sending account.
 # Daily-Drive
+
+# Creator Credits
+### Instagram @ayaannasim__
+
+### Github @bunnybunnybunnyshark
+
